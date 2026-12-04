@@ -1,7 +1,3 @@
-## Organization context
-
-This repository is part of the **FernandoPazCavalcante's Org** organization. Shared org-wide context (overview, tech stack, CI/CD, observability, infrastructure, ticket workflow, integrations) lives in [`.midnax/`](./.midnax/) — read `.midnax/overview.md` first, then the domain files.
-
 ## What this is
 
 Docker Compose stacks for a self-hosted home server. Each stack lives in its own `*-docker-compose.yaml` and can be started, stopped, and tailed independently. A `Makefile` wraps all common operations. A root `docker-compose.yaml` uses `include:` to aggregate every stack so `docker compose up` starts everything at once.
