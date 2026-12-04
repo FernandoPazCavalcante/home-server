@@ -10,3 +10,6 @@ pihole/etc-dnsmasq.d/*
 # Caddy runtime data (cert storage, ACME state, build artifacts).
 proxy/data/
 proxy/config/
+
+# Local agent context, not for the public repo.
+.midnax/

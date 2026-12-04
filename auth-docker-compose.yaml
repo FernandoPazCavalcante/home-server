@@ -20,7 +20,7 @@ services:
       TZ: ${TZ}
     ports:
       # Local access (the public hostname goes through cloudflared)
-      - 8087:8080
+      - "${PUBLISH_IP:-0.0.0.0}:8087:8080"
     restart: unless-stopped
     depends_on:
       keycloak-db:
