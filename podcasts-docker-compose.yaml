@@ -10,7 +10,7 @@ services:
   #     MYSQL_DATABASE: castopod
   #     MYSQL_USER: castopod
   #     MYSQL_PASSWORD: ${CASTOPOD_MYSQL_PASSWORD}
-  #     CP_BASEURL: "https://podcast.fernandocavalcante.com"
+  #     CP_BASEURL: "https://podcast.example.com"
   #     CP_ANALYTICS_SALT: ${CASTOPOD_ANALYTICS_SALT}
   #     CP_CACHE_HANDLER: redis
   #     CP_REDIS_HOST: castopod-redis
@@ -18,7 +18,7 @@ services:
   #     TZ: ${TZ}
   #   volumes:
   #     - type: bind
-  #       source: /run/media/fernando/Expansion/podcasts
+  #       source: ${PODCASTS_DATA_DIR}
   #       target: /app/public/media
   #       bind:
   #         create_host_path: false
