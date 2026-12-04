@@ -56,7 +56,7 @@ Hostnames:
 | prowlarr   | `https://prowlarr.${HOME_DOMAIN}`    |
 | bazarr     | `https://bazarr.${HOME_DOMAIN}`      |
 
-Calibre-Web Automated is not behind Caddy — it goes out through its own cloudflared tunnel at `https://library.fernandocavalcante.com` (host port `8083` on the LAN). Its OPDS catalog, for e-reader apps (KOReader, Moon+, Aldiko), is:
+Calibre-Web Automated is not behind Caddy — it goes out through its own cloudflared tunnel at `https://library.fernandocavalcante.com` (host port `8083` on the LAN, unless `PUBLISH_IP=127.0.0.1`). Its OPDS catalog, for e-reader apps (KOReader, Moon+, Aldiko), is:
 
 | Access | OPDS URL                                          |
 | ------ | ------------------------------------------------- |

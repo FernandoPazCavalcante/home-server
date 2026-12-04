@@ -46,6 +46,7 @@ pihole/
 docs/
   setup.md                # first-run checklist (Cloudflare token, dnsmasq, Zerotier, forwarding)
   troubleshooting-pihole-dns.md  # runbook for Pi-hole/DNS issues
+  security.md             # generic hardening checklist
 ```
 
 ---
@@ -57,7 +58,7 @@ docs/
    cp .env.example .env
    $EDITOR .env
    ```
-   Required variables: `HOME_DOMAIN`, `ACME_EMAIL`, `CF_API_TOKEN` (Zone:DNS:Edit), `HOST_LAN_IP`, `TZ`, `PUID`, `PGID`, `BOOKS_DATA_DIR`, `MEDIA_DATA_DIR`, `TUNNEL_TOKEN_BOOKS`, `TUNNEL_TOKEN_PLEX`, `TUNNEL_TOKEN_PODCASTS`, `TUNNEL_TOKEN_AUTH`, `HARDCOVER_TOKEN`, `FTLCONF_webserver_api_password`, `KEYCLOAK_HOSTNAME`, `KEYCLOAK_DB_PASSWORD`, `KEYCLOAK_ADMIN_USERNAME`, `KEYCLOAK_ADMIN_PASSWORD`. The `CASTOPOD_*` variables are only needed if the castopod services in `podcasts-docker-compose.yaml` are uncommented.
+   Required variables: `HOME_DOMAIN`, `ACME_EMAIL`, `CF_API_TOKEN` (Zone:DNS:Edit), `HOST_LAN_IP`, `TZ`, `PUID`, `PGID`, `BOOKS_DATA_DIR`, `MEDIA_DATA_DIR`, `PODCASTS_DATA_DIR`, `PUBLISH_IP`, `TUNNEL_TOKEN_BOOKS`, `TUNNEL_TOKEN_PLEX`, `TUNNEL_TOKEN_PODCASTS`, `TUNNEL_TOKEN_AUTH`, `HARDCOVER_TOKEN`, `FTLCONF_webserver_api_password`, `KEYCLOAK_HOSTNAME`, `KEYCLOAK_DB_PASSWORD`, `KEYCLOAK_ADMIN_USERNAME`, `KEYCLOAK_ADMIN_PASSWORD`. The `CASTOPOD_*` variables are only needed if the castopod services in `podcasts-docker-compose.yaml` are uncommented.
 
 2. Create the shared Docker network (one-time):
    ```sh
@@ -177,7 +178,7 @@ docker compose down
 
 ## Podcasts stack
 
-- `audiobookshelf` serves the podcast library from `/run/media/fernando/Expansion/podcasts`; local port `13378`, public hostname via `TUNNEL_TOKEN_PODCASTS`.
+- `audiobookshelf` serves the podcast library from `${PODCASTS_DATA_DIR}`; local port `13378`, public hostname via `TUNNEL_TOKEN_PODCASTS`.
 - Castopod (plus its mariadb and redis) is commented out but kept in the file — its `castopod-db` / `castopod-cache` volumes are still declared so the data survives. Uncomment the three services and fill the `CASTOPOD_*` variables to bring it back.
 
 ---
@@ -199,6 +200,8 @@ docker compose down
 - `.env` is gitignored; `.env.example` is the canonical reference for all required variables.
 - `PUID`/`PGID`/`UMASK`/`TZ` are passed uniformly to LinuxServer.io images.
 - `bind.create_host_path: false` is used on data volume mounts — host paths must exist before `up`.
+- Web UI host ports publish on `${PUBLISH_IP:-0.0.0.0}`. Set `PUBLISH_IP=127.0.0.1` to keep them off the LAN; cloudflared and Caddy reach containers over Docker networks, so tunnels must target the container name (e.g. `http://calibre-web-automated:8083`), not the host IP. Setup-only or internal ports (calibre OAuth `8085`, flaresolverr `8191`) are always loopback-only. Docker-published ports bypass host firewalls such as ufw.
+- See `docs/security.md` for the generic hardening checklist.
 
 ---
 

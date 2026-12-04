@@ -127,7 +127,8 @@ services:
     volumes:
       - ./flaresolverr/config:/config
     ports:
-      - "8191:8191"
+      # Loopback only: prowlarr reaches it at http://flaresolverr:8191 over the docker network
+      - "127.0.0.1:8191:8191"
   # Indexador de torrents para o sonarr e radarr
   prowlarr:
     image: ghcr.io/hotio/prowlarr:latest

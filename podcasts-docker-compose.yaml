@@ -63,7 +63,7 @@ services:
       TZ: ${TZ}
     volumes:
       - type: bind
-        source: /run/media/fernando/Expansion/podcasts
+        source: ${PODCASTS_DATA_DIR}
         target: /podcasts
         bind:
           create_host_path: false
@@ -71,7 +71,7 @@ services:
       - audiobookshelf-metadata:/metadata
     ports:
       # Local access (the public hostname goes through cloudflared)
-      - 13378:80
+      - "${PUBLISH_IP:-0.0.0.0}:13378:80"
     restart: unless-stopped
 
   cloudflared:
